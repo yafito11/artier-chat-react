@@ -1,7 +1,7 @@
 # Task Index — Artier Chat
 
-**Total task:** 55  
-**MVP:** 31 | **Post-MVP:** 24  
+**Total task:** 58  
+**MVP:** 34 | **Post-MVP:** 24  
 **Generated:** 2026-07-27  
 **PRD acuan:** `docs/PRD.md`  
 **Arsitektur:** `docs/ARCHITECTURE.md`  
@@ -13,14 +13,14 @@
 
 | Tier | Logic | UI | Integration | Infra | Total |
 |------|-------|----|-------------|-------|-------|
-| **MVP** | 15 | 8 | 3 | 5 | **31** |
+| **MVP** | 15 | 8 | 3 | 8 | **34** |
 | **Post-MVP** | 9 | 9 | 0 | 6 | **24** |
 
 ## Ringkasan per Modul
 
 | Modul | MVP | Post-MVP | Total |
 |-------|-----|----------|-------|
-| **shared** | 18 | 7 | 25 |
+| **shared** | 21 | 7 | 28 |
 | **chat** | 8 | 0 | 8 |
 | **claw** | 5 | 17 | 22 |
 
@@ -44,7 +44,10 @@
 
 | Tier | ID | Judul | Modul | Kat | Dependency |
 |------|----|-------|-------|-----|------------|
-| 🟢 MVP | T-008 | Provider profile schema + CRUD API | shared | logic | T-002 |
+| 🟢 MVP | T-008B | Auth system — login username + password | shared | infra | T-001 |
+| 🟢 MVP | T-008C | Security middleware — rate limit + CORS + headers | shared | infra | T-008B |
+| 🟢 MVP | T-008D | Cloudflare proxy — bot protection + tunnel | shared | infra | T-008C |
+| 🟢 MVP | T-008 | Provider profile schema + CRUD API | shared | logic | T-008B, T-002 |
 | 🟢 MVP | T-009 | Provider encryption service (AES-256-GCM) | shared | logic | T-008 |
 | 🟢 MVP | T-010 | OpenAI-compatible provider adapter | shared | logic | T-009 |
 | 🟢 MVP | T-011 | Anthropic-compatible provider adapter | shared | logic | T-009 |
@@ -137,18 +140,17 @@
 
 ## Ringkasan isi MVP vs Post-MVP
 
-### 🟢 MVP (31 task) — bisa langsung dikerjakan
+### 🟢 MVP (34 task) — akses aman, bisa langsung dikerjakan
 
 ```
-Fase 0 (7):  T-001 → T-007     — Monorepo, DB, Redis, MinIO, Dashboard, Settings
-Fase 1 (6):  T-008 → T-013     — Provider system + CRUD + UI
-Fase 2 (7):  T-014 → T-020     — Chat streaming, composer, artifact, attachment
-Fase 3 (3):  T-022, T-024, T-026 — Image generation + auto-upload + widget
-Fase 4 (5):  T-028, T-029, T-031, T-033, T-034 — Claw gateway, reasoning loop, skill library, workspace UI
-      ⚠️ Role assignment skip — prompt langsung ke model tanpa persona matching dulu
-      ⚠️ Skill confirm skip — skill bisa dibuat manual lewat library dulu
-Fase 5 (4):  T-035 → T-038     — n8n MCP client + automation template
-Fase 9 (4):  T-050, T-051, T-052, T-054 — Basic deployment tanpa Caddy & CI/CD
+Fase 0  (7): T-001 → T-007     — Monorepo, DB, Redis, MinIO, Dashboard, Settings
+Fase 0b (3): T-008B → T-008C → T-008D — Auth login, security middleware, Cloudflare
+Fase 1  (6): T-008 → T-013     — Provider system + encryption + adapters + UI
+Fase 2  (7): T-014 → T-020     — Chat streaming, composer, artifact, attachment
+Fase 3  (3): T-022, T-024, T-026 — Image gen (Agnes), auto-upload, widget
+Fase 4  (5): T-028, T-029, T-031, T-033, T-034 — Claw gateway, loop, skill lib, workspace
+Fase 5  (4): T-035 → T-038     — n8n MCP client + automation template
+Fase 9  (4): T-050, T-051, T-052, T-054 — Quadlet deployment (app, DB, Redis, MinIO, secrets)
 ```
 
 ### 🟡 Post-MVP (24 task) — setelah inti stabil
@@ -166,26 +168,6 @@ T-046→049 — Computer use (butuh sandbox infra)
 T-053   — Caddy reverse proxy (dev langsung akses port cukup)
 T-055   — CI/CD (manual deploy cukup untuk self-host)
 ```
-
----
-
-## Urutan pengerjaan MVP
-
-```
-Fase 0:  T-001 → T-002 → T-003 → T-004 → T-005 → T-006 → T-007
-Fase 1:  T-008 → T-009 → T-010 → T-011 → T-012 → T-013
-Fase 2:  T-014 → T-015 → T-016 → T-017 → T-018 → T-019 → T-020
-         (T-021 skip, post-mvp)
-Fase 3:  T-022 → T-024 → T-026
-         (T-023, T-025, T-027 skip)
-Fase 4:  T-028 → T-029 → T-031 → T-033 → T-034
-         (T-030, T-032 skip — prompt langsung ke model)
-Fase 5:  T-035 → T-036 → T-037 → T-038
-Fase 9:  T-050 → T-051 → T-052 → T-054
-         (T-053, T-055 skip)
-```
-
-**MVP selesai setelah 31 task.** Setelah itu bisa mulai eksekusi task Post-MVP secara paralel sesuai prioritas.
 
 ---
 
