@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Artier - Media References</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#f1f1f1",
+                        "surface-sidebar": "#0D0D0D", /* Adjusted for Dark Mode requirement */
+                        "surface-code": "#0D0D0D",
+                        "primary": "#FFFFFF", /* Adjusted for Dark Mode */
+                        "tertiary-fixed-dim": "#cac6c3",
+                        "on-tertiary-fixed": "#1d1b1a",
+                        "chat-bubble-ai": "#1A1C1C",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-container": "#868381",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#474646",
+                        "surface-container-highest": "#333333",
+                        "on-surface-variant": "#C4C7C7",
+                        "surface-container": "#1A1C1C",
+                        "primary-fixed": "#e5e2e1",
+                        "on-secondary-fixed": "#002117",
+                        "on-tertiary-fixed-variant": "#484645",
+                        "secondary-fixed": "#7ff8cf",
+                        "on-surface": "#F1F1F1",
+                        "on-secondary-fixed-variant": "#00513d",
+                        "chat-bubble-user": "#000000",
+                        "error": "#ba1a1a",
+                        "on-background": "#F1F1F1",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#444748",
+                        "surface-container-high": "#282828",
+                        "surface-main": "#000000",
+                        "on-primary-fixed": "#1c1b1b",
+                        "on-secondary-container": "#007056",
+                        "on-primary-container": "#858383",
+                        "on-primary": "#000000",
+                        "inverse-surface": "#f1f1f1",
+                        "surface-container-low": "#121212",
+                        "text-secondary": "#A0A0A0",
+                        "surface-container-lowest": "#000000",
+                        "secondary-container": "#006c52",
+                        "primary-container": "#FFFFFF",
+                        "surface-tint": "#5f5e5e",
+                        "surface-bright": "#1A1C1C",
+                        "surface": "#000000",
+                        "tertiary-fixed": "#e6e1df",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#61dbb4",
+                        "on-secondary": "#000000",
+                        "secondary-fixed-dim": "#61dbb4",
+                        "primary-fixed-dim": "#c9c6c5",
+                        "border-subtle": "#262626",
+                        "tertiary-container": "#1d1b1a",
+                        "tertiary": "#FFFFFF",
+                        "surface-variant": "#1A1C1C",
+                        "surface-dim": "#121212",
+                        "outline": "#8E9192"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "bubble-padding": "1rem 1.25rem",
+                        "content-max-width": "768px",
+                        "stack-gap": "1.5rem",
+                        "sidebar-width": "260px",
+                        "container-margin": "2rem"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "code-sm": ["JetBrains Mono"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "display-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "code-sm": ["13px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "display-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "display-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #000000;
+            color: #F1F1F1;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .processing-spin {
+            animation: spin 2s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #333333;
+            border-radius: 10px;
+        }
+        .active-provider {
+            border: 2px solid #FFFFFF;
+            background: #1A1C1C;
+        }
+        .provider-card:hover {
+            background: #121212;
+        }
+    </style>
+</head>
+<body class="flex min-h-screen">
+<!-- Left Side Navigation (Anchor: SideNavBar) -->
+<aside class="fixed left-0 top-0 h-full w-[260px] flex flex-col border-r border-outline-variant bg-surface-sidebar z-50" id="main-sidebar">
+<div class="px-6 py-8">
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface">Artier</h1>
+<p class="font-label-sm text-label-sm text-text-secondary mt-1">AI Workspace</p>
+</div>
+<div class="px-4 mb-6">
+<button class="w-full flex items-center justify-center gap-2 py-3 px-4 bg-primary text-on-primary rounded-lg font-body-md text-body-md font-semibold transition-all active:scale-[0.98] cursor-pointer">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                New Chat
+            </button>
+</div>
+<nav class="flex-1 px-3 space-y-1 overflow-y-auto custom-scrollbar">
+<!-- Active Tab: Artifacts (closest to Media References intent) -->
+<div class="flex items-center gap-3 px-3 py-2 cursor-pointer transition-colors text-text-secondary hover:bg-surface-container-low rounded-lg">
+<span class="material-symbols-outlined">history</span>
+<span class="font-body-md text-body-md">History</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 cursor-pointer transition-colors text-text-secondary hover:bg-surface-container-low rounded-lg">
+<span class="material-symbols-outlined">folder</span>
+<span class="font-body-md text-body-md">Projects</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 cursor-pointer transition-all bg-surface-container-highest text-on-surface font-semibold rounded-lg">
+<span class="material-symbols-outlined">description</span>
+<span class="font-body-md text-body-md">Artifacts</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 cursor-pointer transition-colors text-text-secondary hover:bg-surface-container-low rounded-lg">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-body-md text-body-md">Agents</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 cursor-pointer transition-colors text-text-secondary hover:bg-surface-container-low rounded-lg">
+<span class="material-symbols-outlined">extension</span>
+<span class="font-body-md text-body-md">Skills</span>
+</div>
+</nav>
+<div class="p-4 border-t border-outline-variant space-y-1">
+<div class="flex items-center gap-3 px-3 py-2 cursor-pointer transition-colors text-text-secondary hover:bg-surface-container-low rounded-lg">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 cursor-pointer transition-colors text-text-secondary hover:bg-surface-container-low rounded-lg">
+<span class="material-symbols-outlined">help</span>
+<span class="font-body-md text-body-md">Help</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-[260px] mr-[260px] relative flex flex-col min-h-screen bg-surface-main">
+<!-- Top App Bar (Anchor: TopAppBar) -->
+<header class="fixed top-0 right-[260px] left-[260px] z-40 flex justify-between items-center px-6 h-14 border-b border-outline-variant bg-surface-main">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 text-text-secondary">
+<span class="material-symbols-outlined cursor-pointer">search</span>
+<div class="h-4 w-[1px] bg-outline-variant"></div>
+<div class="flex items-center gap-4">
+<span class="font-label-sm text-label-sm text-text-secondary cursor-pointer hover:text-on-surface">Chat</span>
+<span class="font-label-sm text-label-sm text-primary border-b-2 border-primary pb-2 cursor-pointer">Claw</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="px-4 py-1.5 bg-secondary text-on-secondary rounded-full font-label-sm text-label-sm font-bold transition-all active:scale-95">Upgrade</button>
+<span class="material-symbols-outlined text-text-secondary cursor-pointer hover:text-on-surface">notifications</span>
+<span class="material-symbols-outlined text-text-secondary cursor-pointer hover:text-on-surface">account_circle</span>
+</div>
+</header>
+<!-- The Canvas / Content -->
+<section class="mt-14 p-8 flex flex-col items-center flex-1 overflow-y-auto">
+<div class="w-full max-w-[768px] space-y-12">
+<!-- Title Section -->
+<div class="text-center space-y-4">
+<h2 class="font-display-lg text-display-lg tracking-tight">Presentation — Media References</h2>
+<p class="font-body-lg text-body-lg text-text-secondary max-w-lg mx-auto">Upload and configure your media assets to generate a high-fidelity visual presentation draft.</p>
+</div>
+<!-- Provider Selection -->
+<div class="space-y-6">
+<h3 class="font-headline-md text-headline-md">Media Provider</h3>
+<div class="grid grid-cols-2 gap-4">
+<!-- Agnes AI Provider (Active) -->
+<div class="provider-card active-provider p-6 rounded-xl cursor-pointer border border-outline-variant transition-all flex flex-col items-start gap-4">
+<div class="flex justify-between w-full">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+</div>
+<div>
+<p class="font-body-md text-body-md font-bold text-on-surface">Agnes AI</p>
+<p class="font-label-sm text-label-sm text-text-secondary mt-1">Direct integration with cloud rendering engine.</p>
+</div>
+</div>
+<!-- Custom Provider -->
+<div class="provider-card p-6 rounded-xl cursor-pointer border border-outline-variant transition-all flex flex-col items-start gap-4 bg-surface-container-low">
+<div class="flex justify-between w-full">
+<span class="material-symbols-outlined text-3xl text-text-secondary">settings_input_component</span>
+</div>
+<div>
+<p class="font-body-md text-body-md font-bold text-on-surface">Custom Provider</p>
+<p class="font-label-sm text-label-sm text-text-secondary mt-1">Connect your own API or local media server.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Upload Zone -->
+<div class="space-y-6">
+<div class="flex justify-between items-end">
+<h3 class="font-headline-md text-headline-md">Visual References</h3>
+<span class="font-label-sm text-label-sm text-text-secondary">JPG, PNG, MP4 up to 50MB</span>
+</div>
+<div class="relative group">
+<div class="border-2 border-dashed border-outline-variant rounded-xl p-12 flex flex-col items-center justify-center gap-4 transition-all hover:border-on-surface hover:bg-surface-container-low cursor-pointer">
+<div class="w-16 h-16 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl text-on-surface">cloud_upload</span>
+</div>
+<div class="text-center">
+<p class="font-body-md text-body-md font-semibold text-on-surface">Drop files here or click to browse</p>
+<p class="font-label-sm text-label-sm text-text-secondary mt-1">Image and video assets for style guidance</p>
+</div>
+</div>
+</div>
+<!-- Processing State / Spinner -->
+<div class="bg-surface-container p-4 rounded-lg flex items-center justify-between border border-border-subtle">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest overflow-hidden relative">
+<img class="w-full h-full object-cover opacity-50" data-alt="A moody, close-up shot of a dark cinematic texture with industrial vibes, deep shadows and cool blue rim lighting, high-end photography aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlOVyi4EfVasuyxJG5koZySP_YqkEdhrNxAv0EOQzaSz_7xt8wsbBCLVuv9THI74j-pXM1QgQDV3JNZJ_GVh5EddeWXJNjhrF7cwzXGIbl6cgWidyrBnCA44IpS-ScQeu-Z9bpHsf3m_rbmSPK3fr-QW0IFL3SIdHMS_t6aDggoYeZwC4-RmbeAI1iQPXXTCDNVsqRv4kBFCtzcNnzmyhbX0rcYTelQMl7iJaRkWih4-WIQMvstNAtQlxUTyrVIo22MsEIVWjdmw9k"/>
+<div class="absolute inset-0 flex items-center justify-center bg-black/40">
+<span class="material-symbols-outlined processing-spin text-sm text-white">progress_activity</span>
+</div>
+</div>
+<div>
+<p class="font-body-md text-body-md font-medium text-on-surface">ref_texture_01.mp4</p>
+<p class="font-label-sm text-label-sm text-text-secondary">Analyzing frames &amp; metadata...</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-24 h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-2/3"></div>
+</div>
+<span class="material-symbols-outlined text-text-secondary cursor-pointer">close</span>
+</div>
+</div>
+</div>
+<!-- Footer CTA -->
+<div class="pt-8 border-t border-outline-variant flex justify-end gap-4 pb-20">
+<button class="px-6 py-3 rounded-lg font-body-md text-body-md font-medium text-on-surface border border-outline-variant hover:bg-surface-container-low transition-all">Save as Template</button>
+<button class="px-8 py-3 rounded-lg font-body-md text-body-md font-bold bg-primary text-on-primary shadow-lg hover:shadow-primary/20 transition-all active:scale-[0.98]">Generate Draft</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Right Context Sidebar (Dual-Sidebar Layout) -->
+<aside class="fixed right-0 top-0 h-full w-[260px] flex flex-col border-l border-outline-variant bg-surface-sidebar z-50" id="context-sidebar">
+<div class="p-6 border-b border-outline-variant">
+<h4 class="font-body-md text-body-md font-bold text-on-surface">Reference Specs</h4>
+</div>
+<div class="flex-1 overflow-y-auto p-4 space-y-6 custom-scrollbar">
+<!-- Parameter Control Mock -->
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-text-secondary">Draft Quality</span>
+<span class="font-label-sm text-label-sm text-on-surface font-bold">Ultra 4K</span>
+</div>
+<div class="h-1 bg-surface-container-highest rounded-full">
+<div class="h-full bg-on-surface w-full"></div>
+</div>
+</div>
+<div class="space-y-2">
+<span class="font-label-sm text-label-sm text-text-secondary">Aspect Ratio</span>
+<div class="grid grid-cols-2 gap-2">
+<button class="p-2 border border-on-surface bg-surface-container-highest text-on-surface text-[10px] rounded font-bold">16:9 WIDESCREEN</button>
+<button class="p-2 border border-outline-variant text-text-secondary text-[10px] rounded font-medium hover:border-on-surface">9:16 VERTICAL</button>
+</div>
+</div>
+<div class="pt-4 border-t border-outline-variant space-y-4">
+<p class="font-label-sm text-label-sm text-text-secondary uppercase tracking-widest">Active Layers</p>
+<div class="space-y-3">
+<div class="flex items-center gap-2 p-2 rounded bg-surface-container-low border border-border-subtle">
+<span class="material-symbols-outlined text-[18px]">videocam</span>
+<span class="font-body-md text-body-md text-on-surface">Camera Motion</span>
+</div>
+<div class="flex items-center gap-2 p-2 rounded bg-surface-container-low border border-border-subtle opacity-50">
+<span class="material-symbols-outlined text-[18px]">palette</span>
+<span class="font-body-md text-body-md text-on-surface">Color Grading</span>
+</div>
+</div>
+</div>
+<!-- Atmospheric Image Reference -->
+<div class="pt-4">
+<div class="rounded-xl overflow-hidden aspect-[4/3] bg-surface-container relative group">
+<img class="w-full h-full object-cover" data-alt="A minimalist architectural render of a futuristic office space with clean lines, floor-to-ceiling glass, and soft ambient lighting. The scene is dominated by monochromatic grays and deep shadows, emphasizing depth and space. High-end architectural photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_Q1c3i7Gti7soy62SjJ585MgEH8xWD2UxPpxdQPamuQaTuuKTbLCGD8sLjIZYFCwzq6zeVtDxetMsC7xL7utkpzHEdUCijvJfhUfYMo5yD9Cxpy1hABSZeoGd4FlaCJMqNNOg7pTgpHBXhd7BhMkHKI3_0s-0rPV4gaVJmrcpFFdCXu84DIH2TnL90QuMKAh_160Z7pwEezXAy_1LSy9ErAbu0GW43KVelF7C-nk5vyf1QwpZniI2GCePVzWXob_50tWiw-luQvjQ"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center cursor-pointer">
+<span class="material-symbols-outlined text-white">fullscreen</span>
+</div>
+</div>
+<p class="font-label-sm text-label-sm text-text-secondary mt-2 text-center italic">"Minimalist Architecture" Style Preset</p>
+</div>
+</div>
+<div class="p-6 border-t border-outline-variant">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-secondary flex items-center justify-center text-on-secondary">
+<span class="material-symbols-outlined text-sm">bolt</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm font-bold text-on-surface">84 Credits Left</p>
+<p class="font-label-sm text-[10px] text-text-secondary">Renews in 12 days</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Minimal Overlay Effect for Processing -->
+<div class="hidden fixed inset-0 bg-black/60 z-[100] backdrop-blur-sm items-center justify-center transition-all duration-500" id="processing-overlay">
+<div class="bg-surface-container-low p-8 rounded-2xl border border-outline-variant flex flex-col items-center gap-6 max-w-xs text-center">
+
+<div class="space-y-2">
+<h5 class="font-headline-md text-headline-md">Generating Draft</h5>
+<p class="font-body-md text-body-md text-text-secondary">Our neural engine is compositing your references. This usually takes 30-60 seconds.</p>
+</div>
+<button class="text-text-secondary font-label-sm text-label-sm hover:text-on-surface" onclick="document.getElementById('processing-overlay').classList.add('hidden')">Cancel Task</button>
+</div>
+</div>
+<script>
+        // Micro-interactions
+        const generateBtn = document.querySelector('button.bg-primary');
+        const overlay = document.getElementById('processing-overlay');
+
+        if(generateBtn && overlay) {
+            generateBtn.addEventListener('click', () => {
+                overlay.classList.remove('hidden');
+                overlay.classList.add('flex');
+            });
+        }
+
+        // Provider card selection logic
+        const providers = document.querySelectorAll('.provider-card');
+        providers.forEach(card => {
+            card.addEventListener('click', () => {
+                providers.forEach(c => {
+                    c.classList.remove('active-provider');
+                    c.classList.add('bg-surface-container-low');
+                    const icon = c.querySelector('.material-symbols-outlined.text-secondary');
+                    if(icon) icon.remove();
+                });
+                card.classList.add('active-provider');
+                card.classList.remove('bg-surface-container-low');
+                
+                // Add checkmark if not exists
+                if(!card.querySelector('.text-secondary')) {
+                    const check = document.createElement('span');
+                    check.className = 'material-symbols-outlined text-secondary';
+                    check.textContent = 'check_circle';
+                    card.querySelector('.flex').appendChild(check);
+                }
+            });
+        });
+    </script>
+</body></html>

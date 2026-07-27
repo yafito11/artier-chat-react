@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__stitch__get_project",
+      "mcp__stitch__list_screens",
+      "Bash(curl -L -o \"C:/Users/smanuby/Documents/artier-chat-react/artier-claw-agent-workspace.html\" \"https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sXzJhMzMyMWZlNmRlNzQyYzhhMjRhZThlZDQ1OGJlZWU1EgsSBxD2tdDmnx4YAZIBJAoKcHJvamVjdF9pZBIWQhQxNDg1Mjk5OTgwMzI1MjY2MzU5OA&filename=&opi=89354086\")",
+      "mcp__context7__resolve-library-id"
+    ]
+  }
+}

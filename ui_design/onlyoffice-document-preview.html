@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Artier - OnlyOffice Preview</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-on-surface": "#f1f1f1",
+                    "surface-sidebar": "#0F0F0F",
+                    "surface-code": "#0D0D0D",
+                    "primary": "#FFFFFF",
+                    "tertiary-fixed-dim": "#cac6c3",
+                    "on-tertiary-fixed": "#1d1b1a",
+                    "chat-bubble-ai": "#1A1A1A",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-container": "#868381",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed-variant": "#474646",
+                    "surface-container-highest": "#262626",
+                    "on-surface-variant": "#A3A3A3",
+                    "surface-container": "#1E1E1E",
+                    "primary-fixed": "#e5e2e1",
+                    "on-secondary-fixed": "#002117",
+                    "on-tertiary-fixed-variant": "#484645",
+                    "secondary-fixed": "#7ff8cf",
+                    "on-surface": "#F5F5F5",
+                    "on-secondary-fixed-variant": "#00513d",
+                    "chat-bubble-user": "transparent",
+                    "error": "#ba1a1a",
+                    "on-background": "#F5F5F5",
+                    "error-container": "#ffdad6",
+                    "outline-variant": "#333333",
+                    "surface-container-high": "#222222",
+                    "surface-main": "#0A0A0A",
+                    "on-primary-fixed": "#1c1b1b",
+                    "on-secondary-container": "#007056",
+                    "on-primary-container": "#858383",
+                    "on-primary": "#000000",
+                    "inverse-surface": "#f1f1f1",
+                    "surface-container-low": "#141414",
+                    "text-secondary": "#A3A3A3",
+                    "surface-container-lowest": "#000000",
+                    "secondary-container": "#006c52",
+                    "primary-container": "#FFFFFF",
+                    "surface-tint": "#5f5e5e",
+                    "surface-bright": "#1A1A1A",
+                    "background": "#0A0A0A",
+                    "inverse-primary": "#c9c6c5",
+                    "surface": "#0A0A0A",
+                    "tertiary-fixed": "#e6e1df",
+                    "on-tertiary": "#000000",
+                    "secondary": "#006c52",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed-dim": "#61dbb4",
+                    "primary-fixed-dim": "#c9c6c5",
+                    "border-subtle": "#262626",
+                    "tertiary-container": "#1d1b1a",
+                    "tertiary": "#FFFFFF",
+                    "surface-variant": "#1A1A1A",
+                    "surface-dim": "#121212",
+                    "outline": "#444748"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "bubble-padding": "1rem 1.25rem",
+                    "content-max-width": "768px",
+                    "stack-gap": "1.5rem",
+                    "sidebar-width": "260px",
+                    "container-margin": "2rem"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "code-sm": ["JetBrains Mono"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "display-lg-mobile": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "code-sm": ["13px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "display-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "display-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-surface-main text-on-surface overflow-hidden">
+<!-- SideNavBar (Left) -->
+<aside class="fixed left-0 top-0 h-full w-[260px] flex flex-col border-r border-outline-variant bg-surface-sidebar z-50 transition-all duration-300">
+<div class="p-6">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Artier</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant opacity-70">AI Workspace</p>
+</div>
+<div class="px-3 mb-6">
+<button class="w-full flex items-center gap-3 px-4 py-3 bg-surface-container-highest text-on-surface font-semibold rounded-lg cursor-pointer active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined">add</span>
+<span class="font-body-md text-body-md">New Chat</span>
+</button>
+</div>
+<nav class="flex-1 px-3 space-y-1 overflow-y-auto hide-scrollbar">
+<div class="flex items-center gap-3 px-4 py-2.5 text-text-secondary hover:bg-surface-container-low transition-colors rounded-lg cursor-pointer group">
+<span class="material-symbols-outlined text-[20px]">history</span>
+<span class="font-body-md text-body-md">History</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2.5 bg-surface-container-highest text-on-surface font-semibold rounded-lg cursor-pointer">
+<span class="material-symbols-outlined text-[20px]">folder</span>
+<span class="font-body-md text-body-md">Projects</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2.5 text-text-secondary hover:bg-surface-container-low transition-colors rounded-lg cursor-pointer">
+<span class="material-symbols-outlined text-[20px]">description</span>
+<span class="font-body-md text-body-md">Artifacts</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2.5 text-text-secondary hover:bg-surface-container-low transition-colors rounded-lg cursor-pointer">
+<span class="material-symbols-outlined text-[20px]">smart_toy</span>
+<span class="font-body-md text-body-md">Agents</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2.5 text-text-secondary hover:bg-surface-container-low transition-colors rounded-lg cursor-pointer">
+<span class="material-symbols-outlined text-[20px]">extension</span>
+<span class="font-body-md text-body-md">Skills</span>
+</div>
+</nav>
+<div class="p-3 border-t border-outline-variant">
+<div class="flex items-center gap-3 px-4 py-2.5 text-text-secondary hover:bg-surface-container-low transition-colors rounded-lg cursor-pointer">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2.5 text-text-secondary hover:bg-surface-container-low transition-colors rounded-lg cursor-pointer">
+<span class="material-symbols-outlined text-[20px]">help</span>
+<span class="font-body-md text-body-md">Help</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area (Split Pane) -->
+<main class="ml-[260px] flex flex-col h-screen overflow-hidden">
+<!-- TopAppBar -->
+<header class="h-14 flex justify-between items-center px-6 border-b border-outline-variant bg-surface-main z-40">
+<div class="flex items-center gap-8">
+<div class="relative flex items-center bg-surface-container-low rounded-full px-3 py-1.5 w-64 border border-outline-variant focus-within:border-primary transition-all">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-label-sm w-full p-0" placeholder="Search resources..." type="text"/>
+</div>
+<nav class="flex items-center gap-6">
+<a class="font-label-sm text-label-sm text-primary border-b-2 border-primary pb-1" href="#">Chat</a>
+<a class="font-label-sm text-label-sm text-text-secondary hover:text-primary transition-colors" href="#">Claw</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-primary text-on-primary font-label-sm text-label-sm px-4 py-1.5 rounded-full hover:opacity-90 transition-opacity">Upgrade</button>
+<div class="flex items-center gap-2">
+<button class="p-1.5 text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-1.5 text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Split View Container -->
+<div class="flex flex-1 overflow-hidden">
+<!-- Left Pane: Chat Thread -->
+<section class="w-1/3 min-w-[400px] flex flex-col border-r border-outline-variant bg-surface-main">
+<div class="flex-1 overflow-y-auto p-6 space-y-6 hide-scrollbar">
+<!-- User Message -->
+<div class="flex flex-col items-end">
+<div class="max-w-[85%] bg-chat-bubble-user text-on-surface font-body-md text-body-md leading-relaxed">
+                            Could you generate a draft for the 'Technical Implementation Strategy' document? I need the core pillars and architecture overview.
+                        </div>
+</div>
+<!-- AI Message -->
+<div class="flex flex-col items-start gap-4">
+<div class="p-bubble-padding bg-chat-bubble-ai rounded-lg text-on-surface font-body-md text-body-md leading-relaxed border border-outline-variant/30">
+                            Certainly. I've drafted the Technical Implementation Strategy for Artier's enterprise rollout. 
+                            <br/><br/>
+                            The document focuses on:
+                            <ul class="list-disc ml-4 mt-2 space-y-1">
+<li>Cloud-native architecture</li>
+<li>End-to-end encryption protocols</li>
+<li>Scalable agent orchestration</li>
+</ul>
+<br/>
+                            You can see the live preview on the right. Would you like me to expand on the security section?
+                        </div>
+</div>
+<!-- User Message -->
+<div class="flex flex-col items-end">
+<div class="max-w-[85%] bg-chat-bubble-user text-on-surface font-body-md text-body-md leading-relaxed">
+                            That looks great. Let's stick with this for now. Can you also ensure the font used is consistent with our brand guidelines?
+                        </div>
+</div>
+</div>
+<!-- Chat Input -->
+<div class="p-4 border-t border-outline-variant">
+<div class="relative bg-surface-container-low rounded-xl border border-outline-variant focus-within:border-primary transition-all p-2">
+<textarea class="w-full bg-transparent border-none focus:ring-0 text-body-md resize-none py-2 px-3 hide-scrollbar" placeholder="Type your message..." rows="1"></textarea>
+<div class="flex items-center justify-between px-2 pt-2 pb-1">
+<div class="flex items-center gap-1">
+<button class="p-2 text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[20px]">attach_file</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[20px]">image</span>
+</button>
+</div>
+<button class="bg-primary text-on-primary p-2 rounded-lg hover:scale-[1.02] active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-[20px]">send</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Pane: OnlyOffice Editor Preview -->
+<section class="flex-1 flex flex-col bg-surface-container">
+<!-- OnlyOffice Toolbar -->
+<div class="h-10 bg-surface-container-high border-b border-outline-variant flex items-center px-4 gap-4 overflow-x-auto hide-scrollbar">
+<div class="flex items-center gap-1 border-r border-outline-variant pr-4">
+<button class="p-1 hover:bg-surface-container-highest rounded text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">save</span>
+</button>
+<button class="p-1 hover:bg-surface-container-highest rounded text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">undo</span>
+</button>
+<button class="p-1 hover:bg-surface-container-highest rounded text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">redo</span>
+</button>
+</div>
+<div class="flex items-center gap-1 border-r border-outline-variant pr-4">
+<select class="bg-transparent border-none text-label-sm font-label-sm py-0 h-6 focus:ring-0">
+<option>Inter</option>
+<option>JetBrains Mono</option>
+</select>
+<select class="bg-transparent border-none text-label-sm font-label-sm py-0 h-6 focus:ring-0 w-16">
+<option>12</option>
+<option>14</option>
+<option>16</option>
+</select>
+</div>
+<div class="flex items-center gap-1 border-r border-outline-variant pr-4">
+<button class="p-1 bg-surface-container-highest rounded text-on-surface">
+<span class="material-symbols-outlined text-[18px]">format_bold</span>
+</button>
+<button class="p-1 hover:bg-surface-container-highest rounded text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">format_italic</span>
+</button>
+<button class="p-1 hover:bg-surface-container-highest rounded text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">format_underlined</span>
+</button>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-1 hover:bg-surface-container-highest rounded text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">format_align_left</span>
+</button>
+<button class="p-1 hover:bg-surface-container-highest rounded text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">format_align_center</span>
+</button>
+</div>
+<div class="ml-auto flex items-center gap-3">
+<span class="text-label-sm font-label-sm text-on-surface-variant">Last edit: 2m ago</span>
+<button class="flex items-center gap-2 bg-primary text-on-primary px-3 py-1 rounded text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-[16px]">share</span> Share
+                        </button>
+</div>
+</div>
+<!-- Document Workspace -->
+<div class="flex-1 overflow-y-auto bg-[#121212] flex justify-center p-12">
+<!-- The Page -->
+<div class="w-[816px] min-h-[1056px] bg-white text-black p-20 shadow-2xl rounded-sm">
+<header class="mb-12 border-b-2 border-black pb-4 flex justify-between items-end">
+<div>
+<div class="text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-1">Confidential Strategy Doc</div>
+<h2 class="text-3xl font-extrabold tracking-tight">Technical Implementation Strategy</h2>
+</div>
+<div class="text-right">
+<div class="text-[10px] font-medium text-gray-400">Version 1.0.4</div>
+<div class="text-[10px] font-medium text-gray-400">Oct 2023</div>
+</div>
+</header>
+<div class="space-y-8 font-serif leading-relaxed">
+<section>
+<h3 class="text-lg font-bold mb-3 uppercase tracking-wide border-l-4 border-black pl-4">1. Executive Summary</h3>
+<p class="text-[14px] text-gray-800">
+                                    The objective of this technical implementation strategy is to establish a robust, scalable, and secure framework for the Artier AI Workspace. We prioritize modular architecture to ensure rapid iteration and seamless integration of third-party AI models while maintaining a zero-trust security posture.
+                                </p>
+</section>
+<section>
+<h3 class="text-lg font-bold mb-3 uppercase tracking-wide border-l-4 border-black pl-4">2. Core Architectural Pillars</h3>
+<div class="grid grid-cols-2 gap-6 mt-4">
+<div class="p-4 bg-gray-50 border border-gray-200">
+<div class="font-bold text-xs mb-1">Pillar A: Elasticity</div>
+<p class="text-[12px] text-gray-600">Dynamic resource allocation through Kubernetes-driven auto-scaling groups.</p>
+</div>
+<div class="p-4 bg-gray-50 border border-gray-200">
+<div class="font-bold text-xs mb-1">Pillar B: Latency</div>
+<p class="text-[12px] text-gray-600">Edge-computed inference nodes reducing global round-trip time by 40%.</p>
+</div>
+</div>
+</section>
+<section>
+<h3 class="text-lg font-bold mb-3 uppercase tracking-wide border-l-4 border-black pl-4">3. Data Security &amp; Sovereignty</h3>
+<p class="text-[14px] text-gray-800 mb-4">
+                                    Our approach to data management is governed by the principle of least privilege. All data at rest is encrypted using AES-256-GCM, with rotation schedules managed via HSM.
+                                </p>
+<div class="h-40 w-full overflow-hidden relative group">
+<div class="absolute inset-0 bg-gray-100 flex items-center justify-center">
+<span class="text-gray-300 font-bold opacity-20 text-4xl">SECURE DATA FLOW</span>
+</div>
+<img class="w-full h-full object-cover" data-alt="A clean, minimalist technical diagram representing encrypted data flows through a cloud architecture. The style is abstract and professional, using fine white lines on a dark charcoal background with soft glowing nodes. The overall aesthetic is highly sophisticated and futuristic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuACwPz9_SwLa9BUqcKS_vrZOZEjfZdlBXniUs0WwZ9-vWKexNwoRrzjXWH8q0tC1SFLfLkRM32Y5yGw4z8OAoe0ZUFZ06hpIffXe72ZhUv-x2y9_RPnK1XFQI69gmj-1Rr8s8jg2uSdD4HcqCEkCd7q1MGVNWjIyorzLE8t-XzfCiSgTNlfmQao5VIywROK0DseLsFlwQuDlQmCNhxkp0nXHVoiu6ckbEqvmT-nK5_Hjl7sSq1KV1WbJyAqSpsB5vdJmBVMZmzRcUsI"/>
+</div>
+</section>
+<section>
+<h3 class="text-lg font-bold mb-3 uppercase tracking-wide border-l-4 border-black pl-4">4. Deployment Roadmap</h3>
+<ul class="list-none space-y-3">
+<li class="flex items-start gap-4">
+<span class="w-6 h-6 rounded-full bg-black text-white flex items-center justify-center text-[10px] font-bold mt-1">01</span>
+<div>
+<div class="font-bold text-sm">Alpha: Core Engine Validation</div>
+<p class="text-[12px] text-gray-500">Stability testing on high-load synthetic datasets.</p>
+</div>
+</li>
+<li class="flex items-start gap-4 opacity-40">
+<span class="w-6 h-6 rounded-full bg-gray-200 text-gray-500 flex items-center justify-center text-[10px] font-bold mt-1">02</span>
+<div>
+<div class="font-bold text-sm">Beta: Multi-Model Orchestration</div>
+<p class="text-[12px] text-gray-400">Simultaneous processing across 5 LLM providers.</p>
+</div>
+</li>
+</ul>
+</section>
+</div>
+<footer class="mt-20 pt-8 border-t border-gray-100 flex justify-between items-center text-[10px] text-gray-400 font-medium">
+<div>Proprietary &amp; Confidential - Artier Systems Inc.</div>
+<div>Page 1 of 12</div>
+</footer>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Contextual FAB (Hidden on this view per rules, but shown here for UI completeness) -->
+<!-- Suppressed on detail/focused screens as per instructions -->
+<script>
+        // Simple micro-interactions
+        document.querySelectorAll('.cursor-pointer').forEach(el => {
+            el.addEventListener('mousedown', () => el.classList.add('scale-[0.98]'));
+            el.addEventListener('mouseup', () => el.classList.remove('scale-[0.98]'));
+        });
+
+        // Search bar focus effect
+        const searchInput = document.querySelector('input[type="text"]');
+        if (searchInput) {
+            searchInput.addEventListener('focus', () => {
+                searchInput.parentElement.classList.add('ring-1', 'ring-primary/20');
+            });
+            searchInput.addEventListener('blur', () => {
+                searchInput.parentElement.classList.remove('ring-1', 'ring-primary/20');
+            });
+        }
+    </script>
+</body></html>

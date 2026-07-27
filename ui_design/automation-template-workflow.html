@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Artier - Automation Template Workflow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-on-surface": "#f1f1f1",
+                    "surface-sidebar": "#0D0D0D", // Overriding for dark mode workspace feel
+                    "surface-code": "#0D0D0D",
+                    "primary": "#000000",
+                    "tertiary-fixed-dim": "#cac6c3",
+                    "on-tertiary-fixed": "#1d1b1a",
+                    "chat-bubble-ai": "#1A1C1C", // Darker for UI
+                    "on-error-container": "#93000a",
+                    "on-tertiary-container": "#868381",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed-variant": "#474646",
+                    "surface-container-highest": "#2A2A2A",
+                    "on-surface-variant": "#C4C7C7",
+                    "surface-container": "#1E1E1E",
+                    "primary-fixed": "#e5e2e1",
+                    "on-secondary-fixed": "#002117",
+                    "on-tertiary-fixed-variant": "#484645",
+                    "secondary-fixed": "#7ff8cf",
+                    "on-surface": "#F1F1F1",
+                    "on-secondary-fixed-variant": "#00513d",
+                    "chat-bubble-user": "#111111",
+                    "error": "#ba1a1a",
+                    "on-background": "#F1F1F1",
+                    "error-container": "#ffdad6",
+                    "outline-variant": "#3F3F3F",
+                    "surface-container-high": "#232323",
+                    "surface-main": "#000000",
+                    "on-primary-fixed": "#1c1b1b",
+                    "on-secondary-container": "#007056",
+                    "on-primary-container": "#858383",
+                    "on-primary": "#ffffff",
+                    "inverse-surface": "#f1f1f1",
+                    "surface-container-low": "#151515",
+                    "text-secondary": "#A0A0A0",
+                    "surface-container-lowest": "#000000",
+                    "secondary-container": "#7cf5cc",
+                    "primary-container": "#ffffff",
+                    "surface-tint": "#5f5e5e",
+                    "surface-bright": "#1A1C1C",
+                    "background": "#000000",
+                    "inverse-primary": "#c9c6c5",
+                    "surface": "#000000",
+                    "tertiary-fixed": "#e6e1df",
+                    "on-tertiary": "#ffffff",
+                    "secondary": "#006c52",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed-dim": "#61dbb4",
+                    "primary-fixed-dim": "#c9c6c5",
+                    "border-subtle": "#222222",
+                    "tertiary-container": "#1d1b1a",
+                    "tertiary": "#000000",
+                    "surface-variant": "#1E1E1E",
+                    "surface-dim": "#121212",
+                    "outline": "#444748"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "bubble-padding": "1rem 1.25rem",
+                    "content-max-width": "768px",
+                    "stack-gap": "1.5rem",
+                    "sidebar-width": "260px",
+                    "container-margin": "2rem"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "code-sm": ["JetBrains Mono"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "display-lg-mobile": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "code-sm": ["13px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "display-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "display-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #000000; color: #F1F1F1; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .workflow-dot {
+            background-image: radial-gradient(circle, #333 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .node-connector {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, #333 0%, #666 50%, #333 100%);
+            z-index: 0;
+        }
+    </style>
+</head>
+<body class="overflow-hidden">
+<!-- Sidebar Left (Shared Component Identity) -->
+<aside class="fixed left-0 top-0 h-full w-[260px] flex flex-col border-r border-outline-variant bg-surface-sidebar z-50">
+<div class="p-6">
+<div class="flex items-center gap-3 mb-8">
+<div class="w-8 h-8 bg-white rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[20px]">temp_preferences_custom</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface">Artier</h1>
+<p class="font-label-sm text-label-sm text-text-secondary">AI Workspace</p>
+</div>
+</div>
+<button class="w-full bg-on-surface text-surface-main py-2.5 rounded-lg font-body-md font-semibold mb-8 flex items-center justify-center gap-2 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                New Chat
+            </button>
+<nav class="space-y-1">
+<div class="px-3 py-2 bg-surface-container-highest text-on-surface font-semibold rounded-lg flex items-center gap-3 cursor-pointer">
+<span class="material-symbols-outlined text-[20px]" data-icon="history">history</span>
+<span class="font-body-md">History</span>
+</div>
+<div class="px-3 py-2 text-on-surface-variant hover:bg-surface-container-low rounded-lg flex items-center gap-3 cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="folder">folder</span>
+<span class="font-body-md">Projects</span>
+</div>
+<div class="px-3 py-2 text-on-surface-variant hover:bg-surface-container-low rounded-lg flex items-center gap-3 cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="description">description</span>
+<span class="font-body-md">Artifacts</span>
+</div>
+<div class="px-3 py-2 text-on-surface-variant hover:bg-surface-container-low rounded-lg flex items-center gap-3 cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="smart_toy">smart_toy</span>
+<span class="font-body-md">Agents</span>
+</div>
+<div class="px-3 py-2 text-on-surface-variant hover:bg-surface-container-low rounded-lg flex items-center gap-3 cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="extension">extension</span>
+<span class="font-body-md">Skills</span>
+</div>
+</nav>
+</div>
+<div class="mt-auto p-6 border-t border-outline-variant space-y-1">
+<div class="px-3 py-2 text-on-surface-variant hover:bg-surface-container-low rounded-lg flex items-center gap-3 cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+<span class="font-body-md">Settings</span>
+</div>
+<div class="px-3 py-2 text-on-surface-variant hover:bg-surface-container-low rounded-lg flex items-center gap-3 cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="help">help</span>
+<span class="font-body-md">Help</span>
+</div>
+</div>
+</aside>
+<!-- Top App Bar -->
+<header class="fixed top-0 right-0 left-[260px] z-40 flex justify-between items-center px-6 h-14 border-b border-outline-variant bg-surface-main">
+<div class="flex items-center gap-6">
+<span class="font-headline-md text-headline-md font-black text-on-surface">Artier</span>
+<div class="hidden md:flex items-center gap-4">
+<a class="font-label-sm text-label-sm text-on-surface border-b-2 border-on-surface pb-2" href="#">Chat</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors" href="#">Claw</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-surface-container-high px-4 py-1.5 rounded-full font-label-sm text-label-sm font-semibold hover:bg-surface-container-highest transition-colors">Upgrade</button>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer" data-icon="notifications">notifications</span>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center cursor-pointer overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A minimalist professional portrait of a tech-focused creative professional in a dark studio. Soft edge lighting highlights their silhouette against a deep black background. The overall aesthetic is sleek, high-end, and perfectly aligned with a luxury minimalist AI design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOjb3rFrdFrJPR4I9WJgYcN7u0RKcboXL8nCWCyTVa1MAgJDcIau74Xgrqxk97paH-EUyQ46F3suDfcH3xQRpQbBJixhODwJsn9QUvO_zsB-zpnEkCOTjQDiyDctq2wlkc3txcXcDrbSeteU-zTP3pBx49UyfqVx0SnOO7URzTnPO3ZLEAhKZiyYSYB2IYnJna1bXRf2Tb9YPVkpj018DcyP7aSMpxTrd05J2zibWYnYR8sMiSK8fHDKuYD7l9dCv2iKwTCADWLP4F"/>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="ml-[260px] pt-14 h-screen bg-surface-main relative overflow-hidden flex flex-col">
+<!-- Workflow Editor Area -->
+<div class="flex-1 workflow-dot relative overflow-hidden">
+<div class="absolute inset-0 flex items-center justify-center">
+<!-- Node Diagram -->
+<div class="relative w-full max-w-4xl flex items-center justify-between px-20">
+<!-- Connection Lines (Visual Decor) -->
+<div class="node-connector w-[28%] left-[22%] top-1/2"></div>
+<div class="node-connector w-[28%] left-[50%] top-1/2"></div>
+<!-- Webhook Node -->
+<div class="z-10 group cursor-grab active:cursor-grabbing">
+<div class="bg-surface-container p-6 rounded-xl border border-outline-variant w-48 shadow-lg transition-transform group-hover:scale-105">
+<div class="flex items-center justify-between mb-4">
+<span class="material-symbols-outlined text-blue-400" data-icon="webhook">webhook</span>
+<span class="bg-blue-400/10 text-blue-400 text-[10px] px-2 py-0.5 rounded font-bold uppercase">Trigger</span>
+</div>
+<h3 class="font-headline-md text-[14px] mb-1">Webhook</h3>
+<p class="font-label-sm text-[11px] text-text-secondary">Listen for POST data</p>
+</div>
+</div>
+<!-- AI Agent Node -->
+<div class="z-10 group cursor-grab active:cursor-grabbing">
+<div class="bg-surface-container p-6 rounded-xl border border-white/20 w-56 shadow-2xl transition-transform group-hover:scale-105 scale-110">
+<div class="flex items-center justify-between mb-4">
+<span class="material-symbols-outlined text-purple-400" data-icon="smart_toy" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<span class="bg-purple-400/20 text-purple-400 text-[10px] px-2 py-0.5 rounded font-bold uppercase">AI Model</span>
+</div>
+<h3 class="font-headline-md text-[14px] mb-1">Artier Agent</h3>
+<p class="font-label-sm text-[11px] text-text-secondary">Process: Analysis &amp; Routing</p>
+</div>
+</div>
+<!-- Slack Node -->
+<div class="z-10 group cursor-grab active:cursor-grabbing">
+<div class="bg-surface-container p-6 rounded-xl border border-outline-variant w-48 shadow-lg transition-transform group-hover:scale-105">
+<div class="flex items-center justify-between mb-4">
+<span class="material-symbols-outlined text-green-400" data-icon="chat_bubble">chat_bubble</span>
+<span class="bg-green-400/10 text-green-400 text-[10px] px-2 py-0.5 rounded font-bold uppercase">Action</span>
+</div>
+<h3 class="font-headline-md text-[14px] mb-1">Slack</h3>
+<p class="font-label-sm text-[11px] text-text-secondary">Post to #ops-alerts</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Controls Floating Bottom Right -->
+<div class="absolute bottom-10 right-10 flex gap-3">
+<button class="bg-surface-container-high border border-outline-variant text-on-surface px-6 py-2.5 rounded-lg font-body-md font-semibold hover:bg-surface-container-highest transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+                    Edit Nodes
+                </button>
+<button class="bg-primary-container text-primary px-8 py-2.5 rounded-lg font-body-md font-bold shadow-xl hover:shadow-2xl transition-all flex items-center gap-2 active:scale-95">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+                    Deploy to n8n
+                </button>
+</div>
+</div>
+<!-- Prompt Overlay (Artier Proposal) -->
+<div class="absolute top-10 left-1/2 -translate-x-1/2 w-full max-w-[600px] px-4 pointer-events-none">
+<div class="bg-chat-bubble-ai border border-outline-variant p-6 rounded-2xl shadow-2xl pointer-events-auto backdrop-blur-md bg-opacity-90">
+<div class="flex gap-4">
+<div class="w-8 h-8 rounded-lg bg-on-surface flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-surface-main text-[18px]">smart_toy</span>
+</div>
+<div>
+<p class="font-body-md text-on-surface leading-relaxed">
+                            I've generated this <span class="font-bold text-purple-400">Smart Alerting Workflow</span> for you. It listens for incoming webhooks, uses a Reasoning Agent to evaluate urgency, and directs notifications to Slack only when action is required.
+                        </p>
+<div class="mt-4 flex gap-4">
+<button class="text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[16px]">refresh</span>
+                                Regenerate Proposal
+                            </button>
+<button class="text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[16px]">share</span>
+                                Share Template
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Right Sidebar (Dual Sidebar Layout) -->
+<aside class="fixed right-0 top-0 h-full w-[300px] border-l border-outline-variant bg-surface-sidebar z-30 pt-14">
+<div class="p-6 h-full flex flex-col">
+<h2 class="font-headline-md text-[16px] font-bold mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+                Workflow Stats
+            </h2>
+<div class="space-y-4">
+<div class="bg-surface-container p-4 rounded-xl border border-outline-variant">
+<p class="font-label-sm text-text-secondary uppercase mb-1">Estimated latency</p>
+<p class="font-display-lg text-[24px]">~1.4s</p>
+</div>
+<div class="bg-surface-container p-4 rounded-xl border border-outline-variant">
+<p class="font-label-sm text-text-secondary uppercase mb-1">Compute Cost</p>
+<p class="font-display-lg text-[24px]">$0.002 / run</p>
+</div>
+</div>
+<div class="mt-10">
+<h2 class="font-headline-md text-[16px] font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">layers</span>
+                    Suggested Layers
+                </h2>
+<ul class="space-y-3">
+<li class="flex items-center gap-3 text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer p-2 rounded-lg hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-[20px]">database</span>
+<span class="font-body-md">PostgreSQL Logger</span>
+</li>
+<li class="flex items-center gap-3 text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer p-2 rounded-lg hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-[20px]">error</span>
+<span class="font-body-md">Error Handling Node</span>
+</li>
+<li class="flex items-center gap-3 text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer p-2 rounded-lg hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-[20px]">mail</span>
+<span class="font-body-md">Fallback Email</span>
+</li>
+</ul>
+</div>
+<div class="mt-auto">
+<div class="bg-gradient-to-br from-surface-container-highest to-surface-container-low p-5 rounded-2xl border border-outline-variant">
+<p class="font-label-sm font-bold text-on-surface mb-2">Workspace Utilization</p>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="w-[65%] h-full bg-white rounded-full"></div>
+</div>
+<p class="font-label-sm text-text-secondary mt-2">6.5 GB / 10 GB used</p>
+</div>
+</div>
+</div>
+</aside>
+<script>
+        // Simple drag interaction visualization logic
+        document.querySelectorAll('.cursor-grab').forEach(node => {
+            node.addEventListener('mousedown', () => {
+                node.style.cursor = 'grabbing';
+            });
+            document.addEventListener('mouseup', () => {
+                node.style.cursor = 'grab';
+            });
+        });
+    </script>
+</body></html>

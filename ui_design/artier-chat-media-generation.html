@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Artier Chat - Media Generation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000000;
+            color: #ffffff;
+            margin: 0;
+            overflow: hidden;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #2f3131;
+            border-radius: 10px;
+        }
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite linear;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-on-surface": "#f1f1f1",
+                      "surface-sidebar": "#090909",
+                      "surface-code": "#0D0D0D",
+                      "primary": "#ffffff",
+                      "tertiary-fixed-dim": "#cac6c3",
+                      "on-tertiary-fixed": "#1d1b1a",
+                      "chat-bubble-ai": "#141414",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-container": "#868381",
+                      "on-error": "#ffffff",
+                      "on-primary-fixed-variant": "#474646",
+                      "surface-container-highest": "#1e1e1e",
+                      "on-surface-variant": "#a1a1a1",
+                      "surface-container": "#111111",
+                      "primary-fixed": "#e5e2e1",
+                      "on-secondary-fixed": "#002117",
+                      "on-tertiary-fixed-variant": "#484645",
+                      "secondary-fixed": "#7ff8cf",
+                      "on-surface": "#f9f9f9",
+                      "on-secondary-fixed-variant": "#00513d",
+                      "chat-bubble-user": "#000000",
+                      "error": "#ba1a1a",
+                      "on-background": "#f9f9f9",
+                      "error-container": "#ffdad6",
+                      "outline-variant": "#333333",
+                      "surface-container-high": "#181818",
+                      "surface-main": "#000000",
+                      "on-primary-fixed": "#1c1b1b",
+                      "on-secondary-container": "#007056",
+                      "on-primary-container": "#858383",
+                      "on-primary": "#000000",
+                      "inverse-surface": "#e2e2e2",
+                      "surface-container-low": "#0d0d0d",
+                      "text-secondary": "#8c8c8c",
+                      "surface-container-lowest": "#050505",
+                      "secondary-container": "#006c52",
+                      "primary-container": "#f1f1f1",
+                      "surface-tint": "#5f5e5e",
+                      "surface-bright": "#1a1a1a",
+                      "background": "#000000",
+                      "inverse-primary": "#2a2a2a",
+                      "surface": "#000000",
+                      "tertiary-fixed": "#e6e1df",
+                      "on-tertiary": "#000000",
+                      "secondary": "#61dbb4",
+                      "on-secondary": "#000000",
+                      "secondary-fixed-dim": "#61dbb4",
+                      "primary-fixed-dim": "#c9c6c5",
+                      "border-subtle": "#1e1e1e",
+                      "tertiary-container": "#1d1b1a",
+                      "tertiary": "#ffffff",
+                      "surface-variant": "#1e1e1e",
+                      "surface-dim": "#121212",
+                      "outline": "#444748"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "bubble-padding": "1rem 1.25rem",
+                      "content-max-width": "768px",
+                      "stack-gap": "1.5rem",
+                      "sidebar-width": "260px",
+                      "container-margin": "2rem"
+              },
+              "fontFamily": {
+                      "headline-md": ["Inter"],
+                      "code-sm": ["JetBrains Mono"],
+                      "body-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "display-lg-mobile": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-md": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                      "code-sm": ["13px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                      "display-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "display-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface h-screen flex overflow-hidden">
+<!-- Sidebar 1: Module Switchers (Compact Layered) -->
+<aside class="w-16 flex flex-col items-center py-6 border-r border-border-subtle bg-surface-container-lowest z-50">
+<div class="mb-8 cursor-pointer active:scale-95 transition-transform">
+<div class="w-10 h-10 bg-primary text-on-primary rounded-lg flex items-center justify-center font-black text-xl">A</div>
+</div>
+<nav class="flex-1 flex flex-col gap-6">
+<button class="w-10 h-10 rounded-lg bg-surface-container-highest text-primary flex items-center justify-center cursor-pointer transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat_bubble</span>
+</button>
+<button class="w-10 h-10 rounded-lg text-on-surface-variant hover:bg-surface-container-low flex items-center justify-center cursor-pointer transition-all">
+<span class="material-symbols-outlined">video_library</span>
+</button>
+<button class="w-10 h-10 rounded-lg text-on-surface-variant hover:bg-surface-container-low flex items-center justify-center cursor-pointer transition-all">
+<span class="material-symbols-outlined">palette</span>
+</button>
+<button class="w-10 h-10 rounded-lg text-on-surface-variant hover:bg-surface-container-low flex items-center justify-center cursor-pointer transition-all">
+<span class="material-symbols-outlined">memory</span>
+</button>
+</nav>
+<div class="mt-auto flex flex-col gap-6">
+<button class="w-10 h-10 rounded-lg text-on-surface-variant hover:bg-surface-container-low flex items-center justify-center transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-border-subtle">
+<img class="w-full h-full object-cover" data-alt="A professional close-up studio portrait of a futuristic digital artist wearing sleek minimal techwear, with soft cinematic lighting illuminating sharp facial features. The background is a dark, clean studio space that fits a high-end AI design system aesthetic. Sharp focus, professional photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeVOaaSxqA-e5JNkDHd622TiC4Wx0nMX8LOOMKGJYo_IBVBSQlIABRlTX2LjO0_VeGxdcuvxdZN1BRkmcsXEO6YjMpZKT9aQf581fyTec76C-vFF2KGTfcMvbM0ESktD4hYfTnclaUc7dzp9u6nhnio_ME8yJ6fC4oUf4GujpQqlS0uJ5kyt4D5D5eXzjxNmEOl0-o2sf5UmvKJ0PIkqgG2ZwiYTrWEjd6rNjZQy3nLelPZX2KW0RXtHTNgvxvJiFkyhaRIojf95oL"/>
+</div>
+</div>
+</aside>
+<!-- Sidebar 2: Navigation (Artifacts/History/Projects) -->
+<aside class="w-[260px] h-screen flex flex-col border-r border-border-subtle bg-surface-sidebar z-40">
+<div class="p-6">
+<h2 class="font-headline-md text-headline-md font-bold text-primary">Artier</h2>
+<p class="font-label-sm text-label-sm text-text-secondary mt-1 uppercase tracking-widest">AI Workspace</p>
+</div>
+<div class="px-3">
+<button class="w-full py-3 px-4 bg-primary text-on-primary rounded-lg font-body-md text-body-md font-semibold flex items-center justify-center gap-2 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined text-lg">add</span>
+                New Chat
+            </button>
+</div>
+<nav class="mt-6 flex-1 px-3 overflow-y-auto custom-scrollbar">
+<div class="mb-8">
+<p class="px-4 text-[11px] font-bold text-text-secondary uppercase tracking-widest mb-2">Explore</p>
+<div class="space-y-1">
+<div class="flex items-center gap-3 px-4 py-2.5 bg-surface-container-highest text-on-surface font-semibold rounded-lg cursor-pointer">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">history</span>
+<span class="font-body-md text-body-md">History</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2.5 text-text-secondary hover:bg-surface-container-low rounded-lg cursor-pointer transition-colors group">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary">folder</span>
+<span class="font-body-md text-body-md">Projects</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2.5 text-text-secondary hover:bg-surface-container-low rounded-lg cursor-pointer transition-colors group">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary">description</span>
+<span class="font-body-md text-body-md">Artifacts</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2.5 text-text-secondary hover:bg-surface-container-low rounded-lg cursor-pointer transition-colors group">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary">smart_toy</span>
+<span class="font-body-md text-body-md">Agents</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2.5 text-text-secondary hover:bg-surface-container-low rounded-lg cursor-pointer transition-colors group">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary">extension</span>
+<span class="font-body-md text-body-md">Skills</span>
+</div>
+</div>
+</div>
+<div class="mb-4">
+<p class="px-4 text-[11px] font-bold text-text-secondary uppercase tracking-widest mb-2">Recent Sessions</p>
+<div class="space-y-1">
+<div class="px-4 py-2 text-body-md text-text-secondary hover:text-primary cursor-pointer truncate">Cinematic Landscapes...</div>
+<div class="px-4 py-2 text-body-md text-text-secondary hover:text-primary cursor-pointer truncate">Product Demo v2</div>
+<div class="px-4 py-2 text-body-md text-text-secondary hover:text-primary cursor-pointer truncate">Abstract Motion Design</div>
+</div>
+</div>
+</nav>
+<footer class="p-3 border-t border-border-subtle bg-surface-sidebar">
+<div class="flex items-center gap-3 px-4 py-2.5 text-text-secondary hover:bg-surface-container-low rounded-lg cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2.5 text-text-secondary hover:bg-surface-container-low rounded-lg cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-[20px]">help</span>
+<span class="font-body-md text-body-md">Help</span>
+</div>
+</footer>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col relative bg-surface-main">
+<!-- Top App Bar (As defined in JSON) -->
+<header class="fixed top-0 right-0 left-[324px] z-40 flex justify-between items-center px-8 h-14 border-b border-border-subtle bg-surface-main/80 backdrop-blur-md">
+<div class="flex items-center gap-8">
+<div class="flex items-center bg-surface-container-low rounded-full px-4 py-1.5 w-64 border border-border-subtle">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-label-sm font-label-sm text-on-surface w-full ml-2" placeholder="Search workspace..." type="text"/>
+</div>
+<nav class="flex items-center gap-6">
+<a class="font-label-sm text-label-sm text-primary border-b-2 border-primary pb-1" href="#">Chat</a>
+<a class="font-label-sm text-label-sm text-text-secondary hover:text-primary transition-colors pb-1" href="#">Claw</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="px-4 py-1.5 bg-primary text-on-primary rounded-full font-label-sm text-label-sm font-bold active:scale-95 transition-all">Upgrade</button>
+<div class="flex items-center gap-2 text-text-secondary">
+<span class="material-symbols-outlined p-2 hover:bg-surface-container-low rounded-full cursor-pointer transition-colors">notifications</span>
+<span class="material-symbols-outlined p-2 hover:bg-surface-container-low rounded-full cursor-pointer transition-colors">account_circle</span>
+</div>
+</div>
+</header>
+<!-- Chat Canvas -->
+<div class="flex-1 overflow-y-auto pt-24 pb-40 custom-scrollbar">
+<div class="max-w-[768px] mx-auto px-6 w-full space-y-stack-gap">
+<!-- User Message -->
+<div class="flex flex-col items-end gap-3">
+<div class="flex items-center gap-3">
+<span class="font-label-sm text-label-sm text-text-secondary">You</span>
+<div class="w-6 h-6 rounded-full bg-surface-container-highest overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Small avatar of a professional designer, minimal aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuClZLhOgFgZU-9KuL1GAhffPMUaoDgRyt24fhFIgsVJJMaG1DD0UEkRKwReFNMv144NLvVohLx5BAVIC4DiB7vhIrif_uxh9wjq7Y73Ug0U2jxLcegkCOmNGWXWxqB6sTzgoYmf3ptMnw89WTUPvhs87VPh2PGSLWtIyywy3vgiDC7nk7eNvDVrw-EcJNirJZIO0PSZrbHGAR2g57Ai2Azl1mIk0dtZzuo1UqNIrFTrL-cY3UIwDhNpFa3bXuc4myyOE9YOOykBu7tu"/>
+</div>
+</div>
+<div class="font-body-lg text-body-lg text-on-surface max-w-[85%] text-right">
+                        Generate a cinematic, wide-angle landscape shot of a futuristic cyberpunk city shrouded in heavy rain and neon mist. The camera should track slowly through the dark canyons of the skyscrapers. 4K, realistic textures, high contrast.
+                    </div>
+</div>
+<!-- AI Response Message -->
+<div class="flex flex-col items-start gap-4">
+<div class="flex items-center gap-3">
+<div class="w-6 h-6 rounded bg-primary text-on-primary flex items-center justify-center font-black text-[10px]">A</div>
+<span class="font-label-sm text-label-sm text-text-secondary">Artier AI</span>
+</div>
+<div class="w-full bg-chat-bubble-ai rounded-lg p-6 border border-border-subtle">
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Processing cinematic render. Applying atmospheric layers and ray-tracing for the neon reflections. Initial landscape frame generated:</p>
+<!-- Generated Media Content -->
+<div class="relative group rounded-xl overflow-hidden mb-6 border border-border-subtle shadow-2xl aspect-[16/9] cursor-zoom-in">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105" data-alt="A breathtaking cinematic 16:9 landscape of a sprawling cyberpunk megacity at night during a rainstorm. Towering dark skyscrapers are illuminated by vibrant neon signs in electric blue, hot pink, and acid green. The streets are covered in wet puddles reflecting the lights. Thick, moody atmospheric fog drifts between the buildings. Shot in a high-fidelity hyper-realistic style like a top-tier science fiction movie." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDboKGblWYQ8qb0DWdnK8x0e63hek9uM80vdgQn3QfA5Pe-QX-lVFeYt_5u97d8_vhuAfTouFvgYnTIMUKYsp3wx_xcchJRI7MRxEGxAnn-D2qrJYk6i9v5Zsv2ImdGLIonaDyUmzad0e3e0inL4RDVe05_iFuvCUsHLQ97gliu397pkQ9YKrnWg1thRC2nSF5xBLW75Abtia7-3yGNqnHtdKd531bCnM82AtxFZ1baT59YOjReIommE9kQ0rEMHFNCERtpqUIvK8LK')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-6 opacity-0 group-hover:opacity-100 transition-opacity">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-white">download</span>
+<span class="material-symbols-outlined text-white">share</span>
+</div>
+<span class="text-[10px] uppercase font-bold text-white tracking-widest bg-white/20 px-2 py-1 backdrop-blur-md rounded">Ref: Landscape_01.png</span>
+</div>
+</div>
+</div>
+<!-- Video Generation Progress Task (Active State) -->
+<div class="bg-surface-container-low rounded-lg p-4 border border-border-subtle">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-3">
+<div class="relative flex items-center justify-center">
+<div class="w-3 h-3 bg-secondary rounded-full animate-ping absolute opacity-75"></div>
+<div class="w-3 h-3 bg-secondary rounded-full relative"></div>
+</div>
+<span class="font-body-md text-body-md font-semibold text-on-surface">Video Generation Task</span>
+</div>
+<span class="text-label-sm font-label-sm text-secondary font-bold">42%</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full transition-all duration-500 relative overflow-hidden" style="width: 42%;">
+<div class="absolute inset-0 shimmer opacity-50"></div>
+</div>
+</div>
+<div class="flex justify-between mt-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant animate-spin" style="animation-duration: 3s">autorenew</span>
+<span class="text-[11px] text-on-surface-variant">Rendering Frame 126/300</span>
+</div>
+<button class="text-[11px] font-bold text-error uppercase tracking-wider hover:underline">Cancel Task</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Composer (Persistent at bottom) -->
+<div class="absolute bottom-0 left-0 right-0 p-8 flex justify-center pointer-events-none">
+<div class="max-w-[768px] w-full bg-surface-container-high/90 backdrop-blur-xl border border-outline-variant/30 rounded-2xl p-2 shadow-2xl flex items-end gap-2 pointer-events-auto ring-1 ring-white/5">
+<button class="p-3 text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined">add_circle</span>
+</button>
+<div class="flex-1 flex flex-col px-2 min-h-[48px] justify-center">
+<textarea class="bg-transparent border-none focus:ring-0 text-body-md text-on-surface py-2 resize-none max-h-40 custom-scrollbar overflow-y-auto" placeholder="Message Artier..." rows="1"></textarea>
+</div>
+<div class="flex items-center gap-1 p-1">
+<button class="px-3 py-1.5 text-label-sm font-bold text-on-surface-variant hover:text-primary flex items-center gap-1 bg-surface-container-highest/50 rounded-lg transition-all">
+<span class="material-symbols-outlined text-[18px]">model_training</span>
+<span>v4.2-Pro</span>
+</button>
+<button class="p-3 bg-primary text-on-primary rounded-xl flex items-center justify-center active:scale-95 transition-all shadow-lg">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Right Side Utility Layer (Small Tooltip or Contextual Info) -->
+<div class="absolute top-20 right-6 hidden xl:block w-64 space-y-4">
+<div class="p-4 bg-surface-container-low rounded-xl border border-border-subtle shadow-sm">
+<h4 class="text-[11px] font-bold text-text-secondary uppercase tracking-widest mb-3">Generation Specs</h4>
+<div class="space-y-2">
+<div class="flex justify-between text-[12px]">
+<span class="text-on-surface-variant">Aspect Ratio</span>
+<span class="text-on-surface font-mono">16:9</span>
+</div>
+<div class="flex justify-between text-[12px]">
+<span class="text-on-surface-variant">Sampling Steps</span>
+<span class="text-on-surface font-mono">50</span>
+</div>
+<div class="flex justify-between text-[12px]">
+<span class="text-on-surface-variant">CFG Scale</span>
+<span class="text-on-surface font-mono">7.5</span>
+</div>
+</div>
+</div>
+<div class="p-4 bg-surface-container-low rounded-xl border border-border-subtle shadow-sm overflow-hidden relative">
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+
+</div>
+<h4 class="text-[11px] font-bold text-text-secondary uppercase tracking-widest mb-3 relative z-10">GPU Utilization</h4>
+<div class="flex items-center gap-3 relative z-10">
+<div class="w-2 h-12 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="bg-secondary w-full h-[85%] mt-[15%] rounded-full"></div>
+</div>
+<div>
+<p class="text-headline-md font-bold text-on-surface">85%</p>
+<p class="text-[10px] text-on-surface-variant">H100 Cluster Active</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Micro-interaction: Auto-expand textarea
+        const tx = document.getElementsByTagName('textarea');
+        for (let i = 0; i < tx.length; i++) {
+            tx[i].setAttribute('style', 'height:' + (tx[i].scrollHeight) + 'px;overflow-y:hidden;');
+            tx[i].addEventListener("input", OnInput, false);
+        }
+
+        function OnInput() {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight) + 'px';
+        }
+
+        // Simulating the progress bar movement for visual fidelity
+        let progress = 42;
+        const progressBar = document.querySelector('.bg-secondary.h-full');
+        const progressText = document.querySelector('.text-secondary.font-bold');
+        
+        setInterval(() => {
+            if (progress < 99) {
+                progress += Math.random() * 0.5;
+                if (progressBar) progressBar.style.width = `${progress}%`;
+                if (progressText) progressText.innerText = `${Math.floor(progress)}%`;
+            }
+        }, 1000);
+    </script>
+</body></html>
